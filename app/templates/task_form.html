@@ -1,0 +1,73 @@
+{% extends 'Base.html'%}
+
+{% block title %}
+{% if task %}
+Update Task
+{% else %}
+Create Task
+{% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4"> {% if task %} Update Task{% else %}Create Task{% endif %}</h2>
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
+    <form method="POST">
+         {% csrf_token %}
+
+<div class="mb-3">
+                <label class="form-label">Title</label>
+                    <input
+                        type="text"
+                        name="title"
+                        class="form-control"
+                        value="{{ task.title|default:'' }}"
+                        required
+                    >
+                </div>
+
+ <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea
+                        name="description"
+                        class="form-control"
+                        rows="4"
+                    >{{ task.description|default:'' }}</textarea>
+                </div>
+
+                 {% if task %}
+                <div class="form-check mb-3">
+                    <input
+                        type="checkbox"
+                        name="completed"
+                        class="form-check-input"
+                        id="completed"
+                        {% if task.completed %}checked
+                        {% endif %}
+                    >
+                    <label class="form-check-label" for="completed">
+                        Completed
+                    </label>
+                </div>
+                {% endif %}
+<button type="submit" class="btn btn-primary">
+                    {% if task %}
+                        Update Task
+                    {% else %}
+                        Create Task
+                    {% endif %}
+                </button>
+
+                <a href="{% url 'todo:task_list' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
